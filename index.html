@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leila Bakery & Cafe — Boutique Bakery in Lakewood, Dallas</title>
+  <meta name="description" content="Woman-owned boutique bakery & cafe in Lakewood, Dallas. Fresh quiches, croissants, kolaches, cakes & pastries made daily by Chef Kelly Ball.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Playfair Display', serif;
+      --font-body: 'Outfit', sans-serif;
+      --font-accent: 'Cormorant Garamond', serif;
+      --bg-cream: #faf7f2;
+      --bg-blush: #f5ede4;
+      --bg-sage: #e8ede5;
+      --bg-dark: #2c2926;
+      --bg-card: #f0e9df;
+      --accent-rose: #c4897a;
+      --accent-sage: #7d907a;
+      --accent-gold: #c0a06e;
+      --accent-plum: #8b6b72;
+      --text-dark: #2c2926;
+      --text-light: #faf7f2;
+      --text-muted: #8a807a;
+      --text-warm: #5c524a;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      font-weight: 400;
+      background: var(--bg-cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.025;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    .reveal { opacity: 0; transform: translateY(35px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 0.1s; }
+    .reveal-d2 { transition-delay: 0.2s; }
+    .reveal-d3 { transition-delay: 0.3s; }
+    .reveal-d4 { transition-delay: 0.4s; }
+
+    /* TOP BAR */
+    .top-bar { background: var(--bg-dark); color: var(--text-light); padding: 10px 0; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 400; }
+    .top-bar-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .top-bar a { color: var(--accent-rose); text-decoration: none; }
+
+    /* NAV */
+    nav { background: var(--bg-cream); padding: 1.2rem 0; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(196,137,122,0.15); backdrop-filter: blur(20px); }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .nav-logo { font-family: var(--font-display); font-size: 1.8rem; color: var(--text-dark); text-decoration: none; font-weight: 400; font-style: italic; }
+    .nav-logo span { color: var(--accent-rose); font-style: normal; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 0.78rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-warm); text-decoration: none; transition: color 0.3s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1.5px; background: var(--accent-rose); transition: width 0.3s var(--ease); }
+    .nav-links a:hover { color: var(--accent-rose); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--text-dark); transition: 0.3s; }
+
+    /* HERO */
+    .hero { position: relative; min-height: 88vh; display: flex; align-items: center; overflow: hidden; background: var(--bg-dark); }
+    .hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=1200&auto=format') center/cover no-repeat; opacity: 0.45; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(44,41,38,0.82) 0%, rgba(44,41,38,0.35) 50%, rgba(44,41,38,0.7) 100%); }
+    .hero-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 6rem 2rem; }
+    .hero-badge { display: inline-block; font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent-rose); border: 1px solid var(--accent-rose); padding: 0.5rem 1.2rem; margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.8s var(--ease) 0.2s forwards; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(2.8rem, 6.5vw, 5rem); color: var(--text-light); line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 1.5rem; max-width: 680px; opacity: 0; animation: fadeUp 0.8s var(--ease) 0.4s forwards; }
+    .hero h1 em { font-family: var(--font-accent); font-weight: 300; color: var(--accent-rose); }
+    .hero-sub { font-family: var(--font-accent); font-size: clamp(1.05rem, 2.2vw, 1.3rem); font-weight: 300; color: rgba(250,247,242,0.8); max-width: 500px; line-height: 1.6; margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.8s var(--ease) 0.6s forwards; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s var(--ease) 0.8s forwards; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* BUTTONS */
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-body); font-size: 0.82rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.95rem 2rem; border: none; cursor: pointer; text-decoration: none; transition: all 0.3s var(--ease); }
+    .btn-primary { background: var(--accent-rose); color: white; }
+    .btn-primary:hover { background: #d49a8c; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(196,137,122,0.3); }
+    .btn-outline { background: transparent; color: var(--text-light); border: 1px solid rgba(250,247,242,0.3); }
+    .btn-outline:hover { border-color: var(--accent-rose); color: var(--accent-rose); }
+    .btn-dark { background: var(--bg-dark); color: var(--text-light); }
+    .btn-dark:hover { background: #3c3835; transform: translateY(-2px); }
+
+    /* STATS */
+    .stats { background: var(--bg-dark); padding: 3rem 0; border-top: 1px solid rgba(196,137,122,0.12); }
+    .stats-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; }
+    .stat-num { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.8rem); color: var(--accent-rose); line-height: 1; margin-bottom: 0.4rem; }
+    .stat-label { font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(250,247,242,0.45); }
+
+    /* SECTIONS */
+    section { padding: 6rem 0; }
+    .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .section-label { font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent-rose); margin-bottom: 1rem; display: block; }
+    .section-title { font-family: var(--font-display); font-size: clamp(1.9rem, 3.8vw, 3rem); color: var(--text-dark); line-height: 1.15; margin-bottom: 1.5rem; }
+    .section-title em { font-family: var(--font-accent); font-style: italic; font-weight: 300; }
+
+    /* ABOUT */
+    .about { background: var(--bg-blush); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-img { position: relative; overflow: hidden; }
+    .about-img img { width: 100%; height: 480px; object-fit: cover; }
+    .about-img::after { content: ''; position: absolute; top: 1.5rem; left: 1.5rem; right: -1.5rem; bottom: -1.5rem; border: 2px solid var(--accent-rose); z-index: -1; }
+    .about-text p { font-family: var(--font-accent); font-size: 1.12rem; font-weight: 300; line-height: 1.8; color: var(--text-warm); margin-bottom: 1.5rem; }
+    .about-text strong { font-weight: 600; color: var(--text-dark); }
+    .about-pills { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .about-pill { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.5rem 1rem; background: rgba(196,137,122,0.12); color: var(--accent-plum); border-radius: 2px; }
+
+    /* MENU */
+    .menu { background: var(--bg-cream); }
+    .menu-tabs { display: flex; gap: 0.5rem; margin-bottom: 3rem; flex-wrap: wrap; }
+    .menu-tab { font-size: 0.78rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.7rem 1.4rem; border: 1px solid var(--text-dark); background: transparent; color: var(--text-dark); cursor: pointer; transition: all 0.3s; }
+    .menu-tab.active, .menu-tab:hover { background: var(--text-dark); color: var(--text-light); }
+    .menu-category { display: none; }
+    .menu-category.active { display: block; }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+    .menu-item { display: flex; justify-content: space-between; align-items: baseline; padding: 1.3rem 1.5rem; background: var(--bg-blush); border-left: 3px solid var(--accent-rose); transition: transform 0.3s var(--ease); }
+    .menu-item:hover { transform: translateX(4px); }
+    .menu-item h4 { font-family: var(--font-display); font-size: 1.05rem; margin-bottom: 0.2rem; }
+    .menu-item p { font-family: var(--font-accent); font-size: 0.92rem; font-weight: 300; font-style: italic; color: var(--text-muted); }
+    .menu-price { font-family: var(--font-display); font-size: 1rem; color: var(--accent-plum); white-space: nowrap; margin-left: 1rem; }
+    .menu-note { margin-top: 2rem; padding: 1.5rem; background: var(--bg-sage); font-family: var(--font-accent); font-size: 1rem; font-style: italic; color: var(--text-warm); border-left: 3px solid var(--accent-sage); }
+
+    /* SERVICES */
+    .services { background: var(--bg-sage); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem; }
+    .service-card { padding: 2.5rem 2rem; background: var(--bg-cream); transition: transform 0.3s var(--ease); }
+    .service-card:hover { transform: translateY(-4px); }
+    .service-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+    .service-card h3 { font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .service-card p { font-family: var(--font-accent); font-size: 0.95rem; font-weight: 300; line-height: 1.6; color: var(--text-muted); }
+
+    /* GALLERY */
+    .gallery { background: var(--bg-dark); padding: 6rem 0; }
+    .gallery .section-title { color: var(--text-light); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 220px); gap: 0.6rem; }
+    .gallery-item { overflow: hidden; position: relative; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-item.big { grid-column: span 2; grid-row: span 2; }
+    .gallery-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.2rem; background: linear-gradient(to top, rgba(44,41,38,0.75), transparent); opacity: 0; transition: opacity 0.3s; }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay span { font-family: var(--font-accent); font-size: 0.95rem; color: var(--text-light); font-style: italic; }
+
+    /* REVIEWS */
+    .reviews { background: var(--bg-cream); }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .review-card { padding: 2.5rem; background: var(--bg-blush); position: relative; }
+    .review-card::before { content: '\201C'; font-family: var(--font-display); font-size: 3.5rem; color: var(--accent-rose); opacity: 0.35; position: absolute; top: 0.5rem; left: 1.5rem; line-height: 1; }
+    .review-stars { color: var(--accent-gold); font-size: 0.85rem; margin-bottom: 0.8rem; letter-spacing: 2px; }
+    .review-text { font-family: var(--font-accent); font-size: 1rem; font-weight: 300; line-height: 1.7; color: var(--text-warm); margin-bottom: 1.2rem; font-style: italic; }
+    .review-author { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+    .review-source { font-weight: 400; color: var(--accent-sage); }
+
+    /* LOCATION */
+    .location { background: var(--bg-dark); color: var(--text-light); }
+    .location .section-title { color: var(--text-light); }
+    .loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+    .hours-table tr { border-bottom: 1px solid rgba(250,247,242,0.08); }
+    .hours-table td { padding: 0.9rem 0; font-family: var(--font-accent); font-size: 1rem; font-weight: 300; }
+    .hours-table td:last-child { text-align: right; color: rgba(250,247,242,0.55); }
+    .hours-table tr.open td:last-child { color: var(--accent-rose); font-weight: 600; }
+    .loc-detail { display: flex; gap: 1rem; margin-bottom: 1.3rem; align-items: flex-start; }
+    .loc-detail .icon { width: 20px; flex-shrink: 0; text-align: center; color: var(--accent-rose); margin-top: 2px; }
+    .loc-detail p { font-family: var(--font-accent); font-size: 1rem; font-weight: 300; line-height: 1.6; color: rgba(250,247,242,0.8); }
+    .loc-detail a { color: var(--accent-rose); text-decoration: none; }
+    .loc-detail a:hover { text-decoration: underline; }
+
+    /* CTA */
+    .cta { background: linear-gradient(135deg, #3c3835 0%, var(--bg-dark) 100%); padding: 6rem 0; text-align: center; position: relative; overflow: hidden; }
+    .cta::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 50%, rgba(196,137,122,0.12) 0%, transparent 60%); }
+    .cta .section-inner { position: relative; z-index: 2; }
+    .cta .section-title { color: var(--text-light); margin-bottom: 1rem; }
+    .cta-sub { font-family: var(--font-accent); font-size: 1.15rem; font-weight: 300; color: rgba(250,247,242,0.65); margin-bottom: 2.5rem; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+    /* FOOTER */
+    footer { background: var(--bg-dark); border-top: 1px solid rgba(196,137,122,0.12); padding: 3rem 0 2rem; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-brand { font-family: var(--font-display); font-size: 1.2rem; color: var(--text-light); font-style: italic; }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { font-size: 0.78rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(250,247,242,0.45); text-decoration: none; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--accent-rose); }
+    .footer-copy { width: 100%; text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(250,247,242,0.06); font-size: 0.72rem; color: rgba(250,247,242,0.25); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-cream); padding: 2rem; border-bottom: 1px solid rgba(196,137,122,0.15); }
+      .nav-toggle { display: flex; }
+      .about-grid, .loc-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .about-img::after { display: none; }
+      .about-img img { height: 320px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 180px); }
+      .gallery-item.big { grid-column: span 2; grid-row: span 1; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .top-bar-inner { justify-content: center; text-align: center; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item.big { grid-column: span 1; }
+      section { padding: 4rem 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .hero-badge, .hero h1, .hero-sub, .hero-actions { opacity: 1; animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <span>6041 Oram St · Lakewood · Dallas, TX 75206</span>
+      <span>Open Daily · 7am – 4pm &nbsp;|&nbsp; <a href="tel:9728076297">(972) 807-6297</a></span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo"><em>Leila</em> <span>Bakery & Cafe</span></a>
+      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#location">Visit</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Woman-Owned · Lakewood, Dallas</div>
+      <h1>Where Every Morning <em>Tastes Like Home</em></h1>
+      <p class="hero-sub">Fresh quiches, handcrafted croissants, Texas kolaches, and pastries made from scratch daily — by Chef Kelly Ball and the Leila team.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary">View Menu</a>
+        <a href="#services" class="btn btn-outline">Catering & Events</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stats-inner">
+      <div class="stat reveal"><div class="stat-num">4.5</div><div class="stat-label">Google Rating</div></div>
+      <div class="stat reveal reveal-d1"><div class="stat-num">248</div><div class="stat-label">Google Reviews</div></div>
+      <div class="stat reveal reveal-d2"><div class="stat-num">98</div><div class="stat-label">Yelp Reviews</div></div>
+      <div class="stat reveal reveal-d3"><div class="stat-num">7</div><div class="stat-label">Days a Week</div></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-img reveal">
+          <img src="https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?w=800&auto=format" alt="Bakery interior with fresh pastries">
+        </div>
+        <div class="about-text">
+          <span class="section-label reveal">Our Story</span>
+          <h2 class="section-title reveal reveal-d1">A Boutique Bakery <em>Made with Love</em></h2>
+          <p class="reveal reveal-d2"><strong>Leila Bakery & Cafe</strong> is a woman-owned boutique bakery nestled in Dallas's charming <strong>Lakewood</strong> neighborhood. Founded in 2020 by <strong>Chef Kelly Ball</strong>, every item is crafted fresh daily using quality ingredients — including non-bleached, non-bromated flour.</p>
+          <p class="reveal reveal-d3">From our signature deep-dish quiches and flaky croissants to sweet and savory Texas kolaches, we pour care into everything we bake. Whether you're grabbing a morning bun and cappuccino or ordering a custom cake for your celebration, Leila is your neighborhood bakery.</p>
+          <div class="about-pills reveal reveal-d4">
+            <span class="about-pill">Woman-Owned</span>
+            <span class="about-pill">Made Fresh Daily</span>
+            <span class="about-pill">Quality Flour</span>
+            <span class="about-pill">Catering Available</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="section-inner">
+      <span class="section-label reveal">What We Bake</span>
+      <h2 class="section-title reveal reveal-d1">Fresh <em>Every Day</em></h2>
+      <div class="menu-tabs reveal reveal-d2">
+        <button class="menu-tab active" onclick="showCat('bakery')">Bakery</button>
+        <button class="menu-tab" onclick="showCat('brunch')">Brunch & Lunch</button>
+        <button class="menu-tab" onclick="showCat('cakes')">Cakes & Pies</button>
+      </div>
+
+      <div class="menu-category active" id="cat-bakery">
+        <div class="menu-grid">
+          <div class="menu-item reveal"><div><h4>Quiche — Slice</h4><p>Chorizo, Florentine, Mushroom & Goat Cheese, and more</p></div><div class="menu-price">$8.25</div></div>
+          <div class="menu-item reveal reveal-d1"><div><h4>Quiche — Whole 9"</h4><p>Any flavor, feeds 6–8</p></div><div class="menu-price">$50</div></div>
+          <div class="menu-item reveal reveal-d2"><div><h4>Croissants</h4><p>Plain, Chocolate, Almond, Morning Bun, Kouign Amann</p></div><div class="menu-price">$5–6</div></div>
+          <div class="menu-item reveal reveal-d3"><div><h4>Kolaches — Savory</h4><p>Sausage & Cheddar, Bacon Egg Cheese, Ham & Muenster</p></div><div class="menu-price">$4.50</div></div>
+          <div class="menu-item reveal"><div><h4>Sweet Kolaches</h4><p>Raspberry, Lemon, Cream Cheese, Apricot</p></div><div class="menu-price">$4.25</div></div>
+          <div class="menu-item reveal reveal-d1"><div><h4>Muffins</h4><p>Blueberry Streusel, GF Blueberry, Morning Glory, Zucchini Choc Chip</p></div><div class="menu-price">$4.25</div></div>
+          <div class="menu-item reveal reveal-d2"><div><h4>Scones</h4><p>Lemon Crème, Apple Cinnamon, Sweet Lavender, Cheddar Chive</p></div><div class="menu-price">$4.25</div></div>
+          <div class="menu-item reveal reveal-d3"><div><h4>Cookies</h4><p>Chocolate Chip, Peanut Butter, Oatmeal Cream Pie, Coconut Macaroon</p></div><div class="menu-price">$3–5</div></div>
+        </div>
+      </div>
+
+      <div class="menu-category" id="cat-brunch">
+        <div class="menu-grid">
+          <div class="menu-item"><div><h4>Southwest Salad</h4><p>Fresh greens, bold southwestern flavors</p></div><div class="menu-price">$12</div></div>
+          <div class="menu-item"><div><h4>Caesar Salad</h4><p>Classic Caesar with house-made dressing</p></div><div class="menu-price">$10</div></div>
+          <div class="menu-item"><div><h4>Grain Bowl</h4><p>Hearty grains, seasonal vegetables</p></div><div class="menu-price">$12</div></div>
+          <div class="menu-item"><div><h4>Soups</h4><p>Minestrone, Coconut Curry (both vegan), Seasonal Special</p></div><div class="menu-price">$7</div></div>
+          <div class="menu-item"><div><h4>Quick Breads</h4><p>Morning Glory, Banana Walnut, Cinnamon Crème</p></div><div class="menu-price">$4–15</div></div>
+          <div class="menu-item"><div><h4>Espresso & Coffee</h4><p>Hot or iced, plus cappuccinos and lattes</p></div><div class="menu-price"></div></div>
+        </div>
+      </div>
+
+      <div class="menu-category" id="cat-cakes">
+        <div class="menu-grid">
+          <div class="menu-item"><div><h4>Carrot Cake</h4><p>Slice — rich, layered, classic</p></div><div class="menu-price">$8</div></div>
+          <div class="menu-item"><div><h4>Chocolate Cake</h4><p>Slice — decadent, moist</p></div><div class="menu-price">$8</div></div>
+          <div class="menu-item"><div><h4>Pecan Pie</h4><p>Slice or Whole ($45)</p></div><div class="menu-price">$7.50</div></div>
+          <div class="menu-item"><div><h4>Chocolate Cream Pie</h4><p>Slice or Whole ($45)</p></div><div class="menu-price">$7.50</div></div>
+          <div class="menu-item"><div><h4>Heath Brownie Bar</h4><p>Rich chocolate with toffee crunch</p></div><div class="menu-price">$4</div></div>
+          <div class="menu-item"><div><h4>Custom Cakes</h4><p>Round cakes from $45, sheet cakes from $30, cupcakes, wedding cakes</p></div><div class="menu-price">Call</div></div>
+        </div>
+      </div>
+
+      <div class="menu-note reveal">We bake everything fresh each morning. Menu rotates with seasonal specials. Order online via Square, or stop by — we're open 7 days a week, 7am to 4pm.</div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-inner">
+      <span class="section-label reveal">Beyond the Counter</span>
+      <h2 class="section-title reveal reveal-d1">Catering, Events & <em>Custom Orders</em></h2>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">🎂</div>
+          <h3>Custom Cakes</h3>
+          <p>From birthday cakes to elaborate tiered wedding designs. Round cakes, sheet cakes, cupcakes, and cake pops — all made to order.</p>
+        </div>
+        <div class="service-card reveal reveal-d1">
+          <div class="service-icon">🥐</div>
+          <h3>Catering</h3>
+          <p>Breakfast, brunch, or dessert platters for any occasion. Pastry samplers, quiche trays, fruit platters, party sandwiches, and more.</p>
+        </div>
+        <div class="service-card reveal reveal-d2">
+          <div class="service-icon">🥂</div>
+          <h3>Private Events</h3>
+          <p>Rent our space for private parties after hours. $250 for 2 hours, available daily after 5 PM. Perfect for birthdays, showers, and gatherings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery">
+    <div class="section-inner">
+      <span class="section-label reveal">From Our Kitchen</span>
+      <h2 class="section-title reveal reveal-d1" style="margin-bottom:2.5rem;">Baked <em>with Care</em></h2>
+      <div class="gallery-grid">
+        <div class="gallery-item big reveal">
+          <img src="https://images.unsplash.com/photo-1509722747041-616f39b57569?w=800&auto=format" alt="Fresh croissants">
+          <div class="gallery-overlay"><span>Flaky croissants, baked fresh</span></div>
+        </div>
+        <div class="gallery-item reveal reveal-d1">
+          <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=800&auto=format" alt="Scones and pastries">
+          <div class="gallery-overlay"><span>Scones & pastries</span></div>
+        </div>
+        <div class="gallery-item reveal reveal-d2">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&auto=format" alt="Layered cake">
+          <div class="gallery-overlay"><span>Custom cakes for every occasion</span></div>
+        </div>
+        <div class="gallery-item reveal reveal-d1">
+          <img src="https://images.unsplash.com/photo-1530610476181-d83430b64dcd?w=800&auto=format" alt="Bakery display case">
+          <div class="gallery-overlay"><span>Our bakery case</span></div>
+        </div>
+        <div class="gallery-item reveal reveal-d2">
+          <img src="https://images.unsplash.com/photo-1587668178277-295251f900ce?w=800&auto=format" alt="Muffins and treats">
+          <div class="gallery-overlay"><span>Muffins & morning treats</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="section-inner">
+      <span class="section-label reveal">What People Say</span>
+      <h2 class="section-title reveal reveal-d1">Loved by <em>Lakewood</em></h2>
+      <div class="reviews-grid">
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">The quiche is the best I've ever had — deep-dish, perfectly seasoned, and generous portions. The staff are warm and always have great recommendations.</p>
+          <div class="review-author">— Google Review <span class="review-source">· 4.5/5 from 248 reviews</span></div>
+        </div>
+        <div class="review-card reveal reveal-d1">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">We come every Saturday for the almond croissants and kolaches. The Lakewood location is charming, and Kelly and her team make everyone feel welcome.</p>
+          <div class="review-author">— Yelp Review <span class="review-source">· 98 reviews, 313 photos</span></div>
+        </div>
+        <div class="review-card reveal reveal-d2">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Ordered a custom cake for my daughter's birthday and it was incredible — beautiful, delicious, and so reasonably priced. Leila is a neighborhood treasure.</p>
+          <div class="review-author">— Google Review <span class="review-source">· Verified Customer</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="location" id="location">
+    <div class="section-inner">
+      <div class="loc-grid">
+        <div>
+          <span class="section-label reveal">Visit Us</span>
+          <h2 class="section-title reveal reveal-d1" style="color:var(--text-light)">Hours & <em>Location</em></h2>
+          <table class="hours-table reveal reveal-d2">
+            <tr class="open"><td>Monday</td><td>7:00 AM — 4:00 PM</td></tr>
+            <tr class="open"><td>Tuesday</td><td>7:00 AM — 4:00 PM</td></tr>
+            <tr class="open"><td>Wednesday</td><td>7:00 AM — 4:00 PM</td></tr>
+            <tr class="open"><td>Thursday</td><td>7:00 AM — 4:00 PM</td></tr>
+            <tr class="open"><td>Friday</td><td>7:00 AM — 4:00 PM</td></tr>
+            <tr class="open"><td>Saturday</td><td>7:00 AM — 4:00 PM</td></tr>
+            <tr class="open"><td>Sunday</td><td>7:00 AM — 4:00 PM</td></tr>
+          </table>
+        </div>
+        <div class="reveal reveal-d2" style="padding-top:1.5rem;">
+          <div class="loc-detail"><div class="icon">📍</div><p>6041 Oram St<br>Lakewood<br>Dallas, TX 75206</p></div>
+          <div class="loc-detail"><div class="icon">📞</div><p><a href="tel:9728076297">(972) 807-6297</a></p></div>
+          <div class="loc-detail"><div class="icon">📸</div><p><a href="https://instagram.com/leilabakerycafe" target="_blank">@leilabakerycafe</a> on Instagram</p></div>
+          <div class="loc-detail"><div class="icon">📘</div><p><a href="https://facebook.com/leilabakerycafe" target="_blank">Leila Bakery & Cafe</a> on Facebook</p></div>
+          <p style="margin-top:2rem;font-family:var(--font-accent);font-size:0.95rem;font-style:italic;color:rgba(250,247,242,0.45);">Private event space available daily after 5 PM</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="section-inner">
+      <span class="section-label reveal">Come Say Hi</span>
+      <h2 class="section-title reveal reveal-d1" style="color:var(--text-light)">Your Neighborhood <em>Bakery</em> Awaits</h2>
+      <p class="cta-sub reveal reveal-d2">Stop by Lakewood for a quiche and cappuccino, order a custom cake for your next celebration, or let us cater your event.</p>
+      <div class="reveal reveal-d3" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="tel:9728076297" class="btn btn-primary">Call to Order</a>
+        <a href="https://instagram.com/leilabakerycafe" target="_blank" class="btn btn-outline" style="border-color:rgba(250,247,242,0.3);color:var(--text-light);">Follow @leilabakerycafe</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><em>Leila</em> Bakery & Cafe</div>
+      <div class="footer-links">
+        <a href="https://instagram.com/leilabakerycafe" target="_blank">Instagram</a>
+        <a href="https://facebook.com/leilabakerycafe" target="_blank">Facebook</a>
+        <a href="mailto:info@leilabakery.com">Email</a>
+        <a href="tel:9728076297">Call</a>
+      </div>
+      <div class="footer-copy">© 2026 Leila Bakery & Cafe. All rights reserved. · 6041 Oram St, Dallas, TX 75206</div>
+    </div>
+  </footer>
+
+  <script>
+    const obs = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    function showCat(cat) { document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('active')); document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active')); document.getElementById('cat-' + cat).classList.add('active'); event.target.classList.add('active'); }
+    document.querySelectorAll('a[href^="#"]').forEach(a => { a.addEventListener('click', function(e) { e.preventDefault(); const t = document.querySelector(this.getAttribute('href')); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); document.querySelector('.nav-links').classList.remove('open'); } }); });
+  </script>
+</body>
+</html>
